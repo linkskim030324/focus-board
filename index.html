@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Focus Board</p>
+            <h1>学习任务计时看板</h1>
+          </div>
+          <button class="ghost-button" id="resetButton" type="button">清空记录</button>
+        </header>
+
+        <section class="timer-panel" aria-label="专注计时器">
+          <div class="timer-copy">
+            <span class="status-pill" id="timerMode">准备开始</span>
+            <strong id="timerDisplay">25:00</strong>
+            <p id="timerHint">选择一个任务后开始计时，完成一次专注会自动累计今日分钟数。</p>
+          </div>
+          <div class="timer-actions">
+            <button class="primary-button" id="startButton" type="button">开始</button>
+            <button class="secondary-button" id="pauseButton" type="button">暂停</button>
+            <button class="secondary-button" id="finishButton" type="button">完成一次</button>
+          </div>
+        </section>
+
+        <section class="task-panel" aria-label="任务列表">
+          <form class="task-form" id="taskForm">
+            <input id="taskInput" type="text" maxlength="32" placeholder="添加学习任务，例如：背 20 个单词" />
+            <button class="primary-button" type="submit">添加</button>
+          </form>
+          <ul class="task-list" id="taskList"></ul>
+        </section>
+      </section>
+
+      <aside class="summary-panel" aria-label="今日统计">
+        <h2>今日进度</h2>
+        <div class="metric">
+          <span>专注分钟</span>
+          <strong id="minutesMetric">0</strong>
+        </div>
+        <div class="metric">
+          <span>完成任务</span>
+          <strong id="doneMetric">0</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressText">距离 90 分钟目标还差 90 分钟。</p>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
